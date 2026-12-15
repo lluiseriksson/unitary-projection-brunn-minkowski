@@ -1,0 +1,30 @@
+import UnitaryBM
+
+#print axioms UnitaryBM.complex_subspace_descent_strict_failure
+#print axioms UnitaryBM.polydisk_asymptotic_violation
+#print axioms UnitaryBM.polydisk_violation_archimedes
+#print axioms UnitaryBM.polydisk_finite_t_n3_m2
+#print axioms UnitaryBM.codim2_balanced_lt_hyperbolic
+#print axioms UnitaryBM.codim2_hyperbolic_lt_descent
+#print axioms UnitaryBM.codim2_descent_lt_one
+#print axioms UnitaryBM.codim2_n2_coincides_aw
+#print axioms UnitaryBM.codim2_descent_iff
+#print axioms UnitaryBM.codim2_cone_positivity
+#print axioms UnitaryBM.codim2_lineality_identity
+#print axioms UnitaryBM.codim2_A1_formula
+#print axioms UnitaryBM.codim2_eig1_neg
+#print axioms UnitaryBM.codim2_eig2_iff
+#print axioms UnitaryBM.codim2_eig3_formula
+#print axioms UnitaryBM.codim2_eig3_neg
+#print axioms UnitaryBM.deg4_obstruction_complex_plane
+#print axioms UnitaryBM.deg4_obstruction_isotropic_and_mixed
+#print axioms UnitaryBM.spectrum_translation_zero
+#print axioms UnitaryBM.spectrum_H11_formula
+#print axioms UnitaryBM.spectrum_k2_threshold_iff
+#print axioms UnitaryBM.spectrum_strict_neg_k_ge_3
+#print axioms UnitaryBM.isotropic_ratio_equals_deg2_lower_bound
+#print axioms UnitaryBM.jacobi_parameters_admissible
+#print axioms UnitaryBM.codim2_C2_w_neg
+#print axioms UnitaryBM.codim2_C2_H0_identity
+#print axioms UnitaryBM.codim2_C2_H0_neg
+#print axioms UnitaryBM.codim2_C2_S_and_2d_neg
