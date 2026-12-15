@@ -146,6 +146,62 @@ def run_hp_checks():
             assert c2_asc[deg - 2] < mp.mpf("-1e-10"), f"Expected strictly negative 2nd variation, got {c2_asc[deg-2]}"
         print(f"  [PASS] n={n_dim} (k={2*n_dim-2}, {N}x{N} SPD): all {deg} roots strictly real to 1e-45 & strict Lorentzian < 0!")
 
+    # Distinct-background mixed-AF check at n=3 (m=3, distinct A0, A1) and n=4 (m=5, distinct A0, A1, A2, A3)
+    # Verify Q(X) = p_mu(X, X, A1, ..., A_{m-2}) satisfies Q(A0, X) = 0 => Q(X, X) < 0 strictly (including boundary c1 = 4/3 c0)!
+    for n_dim in [3, 4]:
+        N = 2 * n_dim - 1
+        m_deg = 2 * n_dim - 3
+        def make_spd(seed_shift):
+            M = mp.zeros(N, N)
+            for i in range(N):
+                M[i, i] = mp.mpf(8 + ((i + seed_shift) % 4))
+                for j in range(i + 1, N):
+                    val = mp.mpf(((i * 3 + j * 5 + seed_shift) % 7) - 3) / mp.mpf(9)
+                    M[i, j] = val
+                    M[j, i] = val
+            return M
+        A0 = make_spd(1)
+        As = [make_spd(10 + 7 * idx) for idx in range(m_deg - 2)]
+        X0 = mp.zeros(N, N)
+        for i in range(N):
+            X0[i, i] = mp.mpf(1 if i % 2 == 0 else -2)
+            for j in range(i + 1, N):
+                v = mp.mpf(((i + 2 * j) % 5) - 2) / mp.mpf(4)
+                X0[i, j] = v
+                X0[j, i] = v
+
+        def p_val(M, c0v, c1v):
+            return mp.det(M) * q_mu_mp(M ** -1, n_dim, c0v, c1v)
+
+        def Q_mixed(Y, c0v, c1v):
+            if m_deg == 3:
+                A1 = As[0]
+                return (p_val(A1 + Y, c0v, c1v) + p_val(A1 - Y, c0v, c1v) - 2 * p_val(A1, c0v, c1v)) / 6
+            else:
+                A1, A2, A3 = As
+                def g(t_val):
+                    tot = mp.mpf(0)
+                    for e1 in (-1, 1):
+                        for e2 in (-1, 1):
+                            for e3 in (-1, 1):
+                                tot += (e1 * e2 * e3) * p_val(t_val * Y + e1 * A1 + e2 * A2 + e3 * A3, c0v, c1v)
+                    return tot
+                return (g(mp.mpf(1)) - g(mp.mpf(0))) / 480
+
+        for c1_num, c1_den in [(7, 10), (1, 1), (4, 3)]:
+            c0v = mp.mpf(1)
+            c1v = mp.mpf(c1_num) / mp.mpf(c1_den)
+            qa0 = Q_mixed(A0, c0v, c1v)
+            qx0 = Q_mixed(X0, c0v, c1v)
+            q_bilin = (Q_mixed(A0 + X0, c0v, c1v) - qa0 - qx0) / 2
+            assert qa0 > mp.mpf("1e-5")
+            X_orth = X0 - (q_bilin / qa0) * A0
+            q_orth_bilin = (Q_mixed(A0 + X_orth, c0v, c1v) - qa0 - Q_mixed(X_orth, c0v, c1v)) / 2
+            assert abs(q_orth_bilin) < mp.mpf("1e-40")
+            q_orth = Q_mixed(X_orth, c0v, c1v)
+            assert q_orth < mp.mpf("-1e-5"), f"Expected strict <0, got {q_orth}"
+        print(f"  [PASS] n={n_dim} distinct-background mixed AF Q(X,X,A1,...) strictly < 0 on Q(A0,X)=0 (incl. c1=4/3 c0)!")
+
     print("HP_ALL_PASS")
 
 
