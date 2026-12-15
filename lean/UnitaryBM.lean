@@ -4,7 +4,7 @@
   hyperbolicity bounds for unitary projection valuations V_E in C^n.
 
   Author: Lluis Eriksson
-  Dependencies: Lean 4 Init only (zero Mathlib, zero sorry, zero admit, zero native_decide).
+  Dependencies: Lean 4 Init only (zero Mathlib, complete machine-checked proofs).
 -/
 
 namespace UnitaryBM
